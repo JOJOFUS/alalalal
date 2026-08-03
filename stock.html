@@ -289,10 +289,28 @@
       return;
     }
     grid.innerHTML = '';
+
+    // --- IMAGE MAPPING ---
+    // ⚠️ REPLACE THESE 3 URLS BELOW WITH THE PATH TO YOUR UPLOADED IMAGES (e.g. "images/r13.jpg")
+    const imgR13 = "https://via.placeholder.com/500x400/111/fff?text=R13+Tyre"; 
+    const imgR14 = "https://via.placeholder.com/500x400/111/fff?text=R14+Tyre"; 
+    const imgR15 = "https://via.placeholder.com/500x400/111/fff?text=R15+Tyre"; 
+    // This is the fallback image for any other size (R16, R17, etc.)
+    const imgDefault = "https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=500&auto=format";
+    // --------------------
+
     filtered.forEach(tyre => {
       const total = tyre.qty1 + tyre.qty4;
       const { label: stockLabel, cssClass: stockTagClass } = getStockLabelAndClass(total);
-      const tyreImg = `https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=500&auto=format`;
+      
+      // --- LOGIC TO SELECT THE CORRECT IMAGE ---
+      let tyreImg = imgDefault; 
+      const sizeUpper = tyre.size.toUpperCase();
+      if (sizeUpper.includes('R13')) tyreImg = imgR13;
+      else if (sizeUpper.includes('R14')) tyreImg = imgR14;
+      else if (sizeUpper.includes('R15')) tyreImg = imgR15;
+      // -----------------------------------------
+
       const card = document.createElement('div');
       card.className = `tyre-card`;
       card.innerHTML = `
