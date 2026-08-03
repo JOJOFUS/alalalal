@@ -291,8 +291,9 @@
     grid.innerHTML = '';
 
     // --- IMAGE MAPPING ---
-    // ⚠️ REPLACE THE URLS BELOW WITH YOUR ACTUAL IMAGE PATHS.
-    // If your images are in the same folder as this HTML file, use: "r13.jpg", "r14.jpg", "r15.jpg"
+    // ⚠️ CRITICAL: REPLACE THE 3 URLS BELOW WITH YOUR ACTUAL IMAGE FILENAMES.
+    // If you saved your images in the same folder as this file, use: "r13.jpg", "r14.jpg", "r15.jpg"
+    // If they are in an "images" folder, use: "images/r13.jpg", etc.
     const imgR13 = "https://via.placeholder.com/500x400/111/fff?text=R13+Tyre"; 
     const imgR14 = "https://via.placeholder.com/500x400/111/fff?text=R14+Tyre"; 
     const imgR15 = "https://via.placeholder.com/500x400/111/fff?text=R15+Tyre"; 
@@ -304,15 +305,21 @@
       const total = tyre.qty1 + tyre.qty4;
       const { label: stockLabel, cssClass: stockTagClass } = getStockLabelAndClass(total);
       
-      // --- LOGIC TO SELECT THE CORRECT IMAGE ---
+      // --- AGGRESSIVE SIZE DETECTION LOGIC ---
       let tyreImg = imgDefault; 
       const sizeUpper = tyre.size.toUpperCase();
       
-      // Uses REGEX to match EXACT "R13", "R14", or "R15" (with word boundaries) so it doesn't match "R135"
-      if (/\bR13\b/.test(sizeUpper)) tyreImg = imgR13;
-      else if (/\bR14\b/.test(sizeUpper)) tyreImg = imgR14;
-      else if (/\bR15\b/.test(sizeUpper)) tyreImg = imgR15;
-      // -----------------------------------------
+      // This aggressively detects 13, 14, or 15 even if written as "175/70R13", "165 13", or "13R"
+      if (sizeUpper.includes('R13') || sizeUpper.includes(' 13 ') || sizeUpper.endsWith('13')) {
+          tyreImg = imgR13;
+      } 
+      else if (sizeUpper.includes('R14') || sizeUpper.includes(' 14 ') || sizeUpper.endsWith('14')) {
+          tyreImg = imgR14;
+      } 
+      else if (sizeUpper.includes('R15') || sizeUpper.includes(' 15 ') || sizeUpper.endsWith('15')) {
+          tyreImg = imgR15;
+      }
+      // ---------------------------------------
 
       const card = document.createElement('div');
       card.className = `tyre-card`;
