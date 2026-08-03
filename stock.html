@@ -291,12 +291,12 @@
     grid.innerHTML = '';
 
     // --- IMAGE MAPPING ---
-    // ⚠️ CRITICAL: REPLACE THE 3 URLS BELOW WITH YOUR ACTUAL IMAGE FILENAMES.
-    // If you saved your images in the same folder as this file, use: "r13.jpg", "r14.jpg", "r15.jpg"
+    // ⚠️ CRITICAL: ENSURE THESE 3 FILENAMES MATCH YOUR EXACT UPLOADED FILES
+    // If they are in the same folder as this HTML file, use: "r13.jpg", "r14.jpg", "r15.jpg"
     // If they are in an "images" folder, use: "images/r13.jpg", etc.
-    const imgR13 = "https://via.placeholder.com/500x400/111/fff?text=R13+Tyre"; 
-    const imgR14 = "https://via.placeholder.com/500x400/111/fff?text=R14+Tyre"; 
-    const imgR15 = "https://via.placeholder.com/500x400/111/fff?text=R15+Tyre"; 
+    const imgR13 = "r13.jpg"; 
+    const imgR14 = "r14.jpg"; 
+    const imgR15 = "r15.jpg"; 
     // Fallback image for any other size (R16, R17, etc.)
     const imgDefault = "https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=500&auto=format";
     // --------------------
@@ -305,21 +305,19 @@
       const total = tyre.qty1 + tyre.qty4;
       const { label: stockLabel, cssClass: stockTagClass } = getStockLabelAndClass(total);
       
-      // --- AGGRESSIVE SIZE DETECTION LOGIC ---
+      // --- ULTRA AGGRESSIVE SIZE DETECTION LOGIC ---
       let tyreImg = imgDefault; 
       const sizeUpper = tyre.size.toUpperCase();
       
-      // This aggressively detects 13, 14, or 15 even if written as "175/70R13", "165 13", or "13R"
-      if (sizeUpper.includes('R13') || sizeUpper.includes(' 13 ') || sizeUpper.endsWith('13')) {
-          tyreImg = imgR13;
-      } 
-      else if (sizeUpper.includes('R14') || sizeUpper.includes(' 14 ') || sizeUpper.endsWith('14')) {
-          tyreImg = imgR14;
-      } 
-      else if (sizeUpper.includes('R15') || sizeUpper.includes(' 15 ') || sizeUpper.endsWith('15')) {
-          tyreImg = imgR15;
-      }
-      // ---------------------------------------
+      // This removes ALL letters and spaces, leaving ONLY numbers. 
+      // Then it checks if the plain number 13, 14, or 15 exists inside.
+      // This will catch "175/70R13", "165 13", "13C", etc.
+      const justNumbers = sizeUpper.replace(/[^0-9]/g, '');
+      
+      if (justNumbers.includes('13')) tyreImg = imgR13;
+      else if (justNumbers.includes('14')) tyreImg = imgR14;
+      else if (justNumbers.includes('15')) tyreImg = imgR15;
+      // ----------------------------------------------
 
       const card = document.createElement('div');
       card.className = `tyre-card`;
